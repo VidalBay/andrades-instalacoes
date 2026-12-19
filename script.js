@@ -6,7 +6,9 @@
     return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
   }
 
-  document.getElementById("fab").href = buildWhatsAppLink(BASE_MESSAGE);
+  document.querySelectorAll("#fab, .mobile-wa").forEach(link => {
+    link.href = buildWhatsAppLink(BASE_MESSAGE);
+  });
 
   const waButton = document.getElementById("wa");
   const optionButtons = document.querySelectorAll(".opt");
@@ -203,8 +205,78 @@
     });
   }
 
-  const navLinks = document.querySelectorAll(".nav a");
-  const sectionIds = ["empresa", "servicos", "como", "obras", "orcamento"];
+  const solarBill = document.getElementById("solar-bill");
+  const solarBillDisplay = document.getElementById("solar-bill-display");
+  const solarTariff = document.getElementById("solar-tariff");
+  const phaseButtons = document.querySelectorAll(".phase-btn");
+  const resKwp = document.getElementById("res-kwp");
+  const resMods = document.getElementById("res-mods");
+  const resGen = document.getElementById("res-gen");
+  const resSave = document.getElementById("res-save");
+  const resYear = document.getElementById("res-year");
+  const solarWa = document.getElementById("solar-wa");
+
+  if (solarBill && solarTariff && solarWa) {
+    const HSP_NATAL = 5.65;
+    const PERFORMANCE_RATIO = 0.80;
+    const MODULE_KWP = 0.575;
+    const MODULE_AREA = 2.6;
+    const MONTHLY_FACTOR = HSP_NATAL * PERFORMANCE_RATIO * 30;
+    let minFeeKwh = 50;
+
+    function formatBRL(value) {
+      return "R$ " + Math.round(value).toLocaleString("pt-BR");
+    }
+
+    function updateSolarCalc() {
+      const bill = parseFloat(solarBill.value) || 600;
+      const tariff = Math.min(2, Math.max(0.4, parseFloat(solarTariff.value) || 0.92));
+
+      solarBillDisplay.textContent = formatBRL(bill) + " / mês";
+
+      const totalKwh = bill / tariff;
+      const compensableKwh = Math.max(0, totalKwh - minFeeKwh);
+      const requiredKwp = compensableKwh / MONTHLY_FACTOR;
+      const modules = Math.max(2, Math.round(requiredKwp / MODULE_KWP));
+      const systemKwp = modules * MODULE_KWP;
+      const estGen = Math.round(systemKwp * MONTHLY_FACTOR);
+      const estArea = Math.round(modules * MODULE_AREA);
+      const compensatedKwh = Math.min(estGen, compensableKwh);
+      const monthlySave = Math.max(0, Math.round(compensatedKwh * tariff));
+      const annualSave = monthlySave * 12;
+
+      resKwp.textContent = systemKwp.toFixed(2).replace(".", ",") + " kWp";
+      resMods.textContent = modules + " módulos (~" + estArea + " m²)";
+      resGen.textContent = estGen.toLocaleString("pt-BR") + " kWh/mês";
+      resSave.textContent = formatBRL(monthlySave) + " / mês";
+      resYear.textContent = "~" + formatBRL(annualSave) + " por ano";
+
+      const msg =
+        "Olá! Fiz uma simulação no site da Andrades Instalações para Energia Solar. " +
+        "Conta média: " + formatBRL(bill) + "/mês | Sistema estimado: " +
+        systemKwp.toFixed(2).replace(".", ",") + " kWp (" + modules + " placas de 575 W). " +
+        "Gostaria de um orçamento.";
+      solarWa.href = buildWhatsAppLink(msg);
+    }
+
+    solarBill.addEventListener("input", updateSolarCalc);
+    solarTariff.addEventListener("input", updateSolarCalc);
+    phaseButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        phaseButtons.forEach(function (b) {
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.setAttribute("aria-pressed", "true");
+        minFeeKwh = parseInt(btn.getAttribute("data-min"), 10) || 50;
+        updateSolarCalc();
+      });
+    });
+
+    updateSolarCalc();
+  }
+
+  const navLinks = document.querySelectorAll(".nav a, .mobile-dock a");
+  const sectionIds = ["empresa", "servicos", "como", "obras", "solar", "orcamento"];
 
   function updateScrollSpy() {
     const triggerY = window.innerHeight * 0.35;
@@ -221,11 +293,175 @@
     });
 
     navLinks.forEach(function (link) {
-      link.classList.toggle("on", link.getAttribute("href") === "#" + currentId);
+      const active = link.hash === "#" + currentId;
+      link.classList.toggle("on", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
   }
 
   window.addEventListener("scroll", updateScrollSpy, { passive: true });
   window.addEventListener("resize", updateScrollSpy);
   updateScrollSpy();
+})();
+
+/* Nunito local primeiro. Só solicita o CSS do Google se uma face local falhar. */
+(function () {
+  if (!document.fonts) return;
+
+  function checkLocalFonts() {
+    const failed = Array.from(document.fonts).some(face =>
+      face.family === "NunitoLocal" && face.status === "error"
+    );
+    if (!failed) return;
+    document.fonts.removeEventListener("loadingerror", checkLocalFonts);
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap";
+    document.head.append(link);
+  }
+
+  document.fonts.addEventListener("loadingerror", checkLocalFonts);
+  checkLocalFonts();
+})();
+
+/* Preferências de privacidade */
+(function () {
+  const key = "andrades.privacy.choice";
+  const dialog = document.getElementById("privacy");
+  const details = document.getElementById("privacy-details");
+
+  function hasChoice() {
+    try {
+      return ["all", "essential"].includes(localStorage.getItem(key));
+    } catch {
+      return false;
+    }
+  }
+
+  function saveChoice(value) {
+    try {
+      localStorage.setItem(key, value);
+      localStorage.removeItem("andrades.privacy.hiddenUntil");
+    } catch {
+      // O aviso ainda pode ser fechado nesta página.
+    }
+    dialog.close();
+  }
+
+  function openPrivacy() {
+    details.open = false;
+    dialog.show();
+    document.getElementById("privacy-title").focus({ preventScroll: true });
+    dialog.scrollTop = 0;
+  }
+
+  document.getElementById("privacy-open").addEventListener("click", openPrivacy);
+  document.getElementById("privacy-close").addEventListener("click", () => dialog.close());
+  document.getElementById("privacy-essential").addEventListener("click", () => saveChoice("essential"));
+  document.getElementById("privacy-all").addEventListener("click", () => saveChoice("all"));
+  if (!hasChoice()) dialog.open = true;
+  dialog.addEventListener("keydown", event => {
+    if (event.key === "Escape") dialog.close();
+  });
+})();
+
+/* Instalação no celular */
+(function () {
+  const offer = document.querySelector(".install-offer");
+  const button = document.getElementById("install-app");
+  const help = document.getElementById("install-help");
+  const mobile = matchMedia("(max-width: 800px)");
+  const standalone = matchMedia("(display-mode: standalone)");
+  const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const footer = document.getElementById("install-open");
+  const privacy = document.getElementById("privacy");
+  const key = "andrades.install.seen";
+  let pending;
+  let installed = false;
+  let seen = false;
+  let manual = false;
+  try {
+    seen = localStorage.getItem(key) === "1";
+  } catch {
+    // Sem armazenamento, a escolha vale apenas nesta página.
+  }
+
+  function updateOffer() {
+    footer.hidden = !mobile.matches || installed || standalone.matches ||
+      navigator.standalone === true || !window.isSecureContext || !/^https?:$/.test(location.protocol);
+    if (footer.hidden || privacy.open) {
+      offer.hidden = true;
+      return;
+    }
+    if (!seen) {
+      offer.hidden = false;
+      seen = true;
+      try {
+        localStorage.setItem(key, "1");
+      } catch {
+        // A navegação continua disponível mesmo com armazenamento bloqueado.
+      }
+    }
+  }
+
+  function closeOffer() {
+    offer.hidden = true;
+    help.hidden = true;
+    if (manual && !footer.hidden) footer.focus({ preventScroll: true });
+    manual = false;
+  }
+
+  function showHelp() {
+    help.hidden = false;
+    help.textContent = apple
+      ? "No Safari, toque em Compartilhar e em Adicionar à Tela de Início. Se aparecer a opção Abrir como App da Web, ative-a. Toque em Adicionar."
+      : "Abra o menu do navegador e procure Instalar aplicativo ou Adicionar à tela inicial. Se a opção não aparecer, tente abrir o site no Chrome.";
+  }
+
+  window.addEventListener("beforeinstallprompt", event => {
+    if (!mobile.matches || typeof event.prompt !== "function") return;
+    event.preventDefault();
+    pending = event;
+  });
+
+  async function install() {
+    if (!pending) {
+      showHelp();
+      return;
+    }
+    const request = pending;
+    pending = null;
+    try {
+      await request.prompt();
+      await request.userChoice;
+      closeOffer();
+    } catch {
+      showHelp();
+    }
+  }
+
+  button.addEventListener("click", install);
+  footer.addEventListener("click", () => {
+    privacy.close();
+    manual = true;
+    offer.hidden = false;
+    button.focus({ preventScroll: true });
+    install();
+  });
+  document.getElementById("install-close").addEventListener("click", closeOffer);
+  document.getElementById("install-decline").addEventListener("click", closeOffer);
+  offer.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeOffer();
+  });
+  new MutationObserver(updateOffer).observe(privacy, { attributes: true, attributeFilter: ["open"] });
+  window.addEventListener("appinstalled", () => {
+    installed = true;
+    pending = null;
+    updateOffer();
+  });
+  mobile.addEventListener("change", updateOffer);
+  standalone.addEventListener("change", updateOffer);
+  updateOffer();
 })();

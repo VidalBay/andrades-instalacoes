@@ -22,11 +22,10 @@
   <meta name="twitter:image" content="assets/img/og-image.png">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M36 14.6A38 38 0 1 0 64 14.6' fill='none' stroke='%23FF5722' stroke-width='9' stroke-linecap='butt'/%3E%3Crect x='46.5' y='6' width='7' height='31' fill='%23111317'/%3E%3Cpath d='M37 49C37 35 63 35 63 49V60Q63 63 60 63H40Q37 63 37 60Z' fill='%23111317'/%3E%3Crect x='41' y='62' width='6.5' height='14' rx='2.5' fill='%23111317'/%3E%3Crect x='52.5' y='62' width='6.5' height='14' rx='2.5' fill='%23111317'/%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/touch-icon.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/Nunito-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
 
   <script type="application/ld+json">
@@ -70,45 +69,82 @@
         </svg>
         <span><b>Andrades</b><i>instalações</i></span>
       </a>
+      <a class="mobile-wa" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp-symbol"/></svg>
+      </a>
       <nav class="nav" aria-label="Seções">
         <a href="#empresa">Empresa</a>
         <a href="#servicos">Serviços</a>
         <a href="#como">Processo</a>
         <a href="#obras">Obras</a>
+        <a href="#solar">Solar</a>
         <a href="#orcamento">Orçamento</a>
       </nav>
     </div>
   </header>
 
-  <main id="topo">
-    <div class="wrap hero">
-      <div>
-        <h1>Do projeto à execução:<span>precisão e segurança<br>em cada detalhe.</span></h1>
-        <p class="lead">Soluções elétricas completas para residências, condomínios e empresas em Natal e região, dentro das normas técnicas.</p>
-      </div>
-      <div class="stage" aria-hidden="true">
-        <svg viewBox="0 0 400 400">
-          <circle class="glow" cx="200" cy="200" r="180"/>
-          <path class="ring" d="M144 60A150 150 0 1 0 256 60"/>
-          <g class="spark">
-            <path d="M200 330v22M136 318l-12 18M264 318l12 18"/>
-          </g>
-          <g class="plug">
-            <rect x="186" y="24" width="28" height="126" fill="#111317"/>
-            <path d="M148 196C148 140 252 140 252 196V240Q252 252 240 252H160Q148 252 148 240Z" fill="#111317"/>
-            <rect x="164" y="248" width="26" height="56" rx="10" fill="#111317"/>
-            <rect x="210" y="248" width="26" height="56" rx="10" fill="#111317"/>
-          </g>
-        </svg>
-      </div>
-    </div>
+  <nav class="mobile-dock" aria-label="Seções principais">
+    <a href="#empresa">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 21h18M5 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-12h3a1 1 0 0 1 1 1v11M9 7h3M9 11h3M9 21v-5h3v5"/>
+      </svg>
+      Empresa
+    </a>
+    <a href="#servicos">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M13.5 2 4 14h7l-.5 8L20 10h-7z"/>
+      </svg>
+      Serviços
+    </a>
+    <a href="#obras">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="3"/>
+        <circle cx="8.5" cy="9" r="1.5"/>
+        <path d="m4 18 5-5 3 3 5-6 4 5"/>
+      </svg>
+      Obras
+    </a>
+    <a href="#solar">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5"/>
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+      </svg>
+      Solar
+    </a>
+  </nav>
 
-    <div class="wrap">
-      <div class="band norms">
-        <div class="norm"><b>Desde 2018</b><span>Há mais de 8 anos atuando<br>em Natal e região</span></div>
-        <div class="norm"><b>NBR 5410</b><span>Instalações elétricas de baixa tensão</span></div>
-        <div class="norm"><b>NBR 14039</b><span>Instalações elétricas de média tensão</span></div>
-        <div class="norm"><b>NBR 5419</b><span>Proteção contra descargas atmosféricas</span></div>
+  <main id="topo">
+    <div class="hero-area">
+      <div class="wrap hero">
+        <div>
+          <h1>Do projeto à execução:<span>precisão e segurança<br>em cada detalhe.</span></h1>
+          <p class="lead">Soluções elétricas completas para residências, condomínios e empresas em Natal e região, dentro das normas técnicas.</p>
+
+        </div>
+        <div class="stage" aria-hidden="true">
+          <svg viewBox="0 0 400 400">
+            <circle class="glow" cx="200" cy="200" r="180"/>
+            <path class="ring" d="M144 60A150 150 0 1 0 256 60"/>
+            <g class="spark">
+              <path d="M200 330v22M136 318l-12 18M264 318l12 18"/>
+            </g>
+            <g class="plug">
+              <rect x="186" y="24" width="28" height="126" fill="#111317"/>
+              <path d="M148 196C148 140 252 140 252 196V240Q252 252 240 252H160Q148 252 148 240Z" fill="#111317"/>
+              <rect x="164" y="248" width="26" height="56" rx="10" fill="#111317"/>
+              <rect x="210" y="248" width="26" height="56" rx="10" fill="#111317"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="band norms">
+          <div class="norm"><b>Desde 2018</b><span>Há mais de 8 anos atuando<br>em Natal e região</span></div>
+          <div class="norm"><b>NBR 5410</b><span>Instalações elétricas de baixa tensão</span></div>
+          <div class="norm"><b>NBR 14039</b><span>Instalações elétricas de média tensão</span></div>
+          <div class="norm"><b>NBR 5419</b><span>Proteção contra descargas atmosféricas</span></div>
+        </div>
       </div>
     </div>
 
@@ -133,7 +169,7 @@
     <section id="servicos">
       <div class="wrap">
         <h2 class="rv">Do projeto à execução, em um só lugar</h2>
-        <p class="sub rv">Escolha o grupo e abra cada serviço para ver o que está incluído.</p>
+        <p class="sub rv">Selecione o segmento e confira o que está incluso em nossos serviços.</p>
         <div class="tabs" role="tablist" aria-label="Grupos de serviços">
           <button class="tab" role="tab" id="t0" aria-selected="true" aria-controls="p0">Baixa Tensão</button>
           <button class="tab" role="tab" id="t1" aria-selected="false" aria-controls="p1">Industrial e Potência</button>
@@ -312,13 +348,91 @@
       </div>
     </section>
 
+    <section id="solar">
+      <div class="wrap solar-grid">
+        <div class="solar-info">
+          <h2 class="rv">Simule seu sistema solar em <span>Natal e região</span></h2>
+          <p class="sub rv">Projetamos, instalamos e homologamos sistemas fotovoltaicos junto à Neoenergia Cosern. Faça uma estimativa rápida com base nos parâmetros reais de irradiação solar do Rio Grande do Norte.</p>
+
+          <ul class="solar-sources">
+            <li class="rv">
+              <b>5,65 kWh/m²·dia · CRESESB / CEPEL</b>
+              <span>Irradiação solar média diária utilizada no pré-dimensionamento para Natal/RN.</span>
+            </li>
+            <li class="rv">
+              <b>80% de Eficiência (PR) · ABNT NBR 16690</b>
+              <span>Considera perdas reais de temperatura, cabeamento, sujeira e rendimento do inversor.</span>
+            </li>
+            <li class="rv">
+              <b>ANEEL REN 1000 &amp; Lei 14.300</b>
+              <span>Desconta o custo de disponibilidade da rede (30, 50 ou 100 kWh) conforme o padrão de entrada.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="calc-card rv" aria-label="Calculadora de energia solar">
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <label for="solar-bill">Valor médio da conta de luz</label>
+              <strong id="solar-bill-display">R$ 600 / mês</strong>
+            </div>
+            <input class="calc-range" type="range" id="solar-bill" min="150" max="5000" step="50" value="600">
+            <div class="calc-scale">
+              <span>R$ 150</span>
+              <span>R$ 2.500</span>
+              <span>R$ 5.000</span>
+            </div>
+          </div>
+
+          <div class="calc-row">
+            <div class="calc-group">
+              <span class="calc-label">Padrão de ligação</span>
+              <div class="phase-opts" role="group" aria-label="Padrão de ligação elétrica">
+                <button class="phase-btn" type="button" data-min="30" aria-pressed="false">Mono 30</button>
+                <button class="phase-btn" type="button" data-min="50" aria-pressed="true">Bi 50</button>
+                <button class="phase-btn" type="button" data-min="100" aria-pressed="false">Tri 100</button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <label class="calc-label" for="solar-tariff">Tarifa (R$/kWh)</label>
+              <input class="calc-input" type="number" id="solar-tariff" min="0.40" max="2.00" step="0.01" value="0.92">
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-stat">
+              <span>Potência do sistema</span>
+              <b id="res-kwp">4,60 kWp</b>
+            </div>
+            <div class="calc-stat">
+              <span>Placas (575 W)</span>
+              <b id="res-mods">8 módulos (~21 m²)</b>
+            </div>
+            <div class="calc-stat">
+              <span>Geração média</span>
+              <b id="res-gen">624 kWh/mês</b>
+            </div>
+            <div class="calc-stat accent">
+              <span>Economia estimada</span>
+              <b id="res-save">R$ 554 / mês</b>
+              <small id="res-year">~R$ 6.648 por ano</small>
+            </div>
+          </div>
+
+          <a class="btn calc-cta" id="solar-wa" href="#" target="_blank" rel="noopener">Solicitar orçamento deste sistema</a>
+          <p class="calc-note">Estimativa técnica inicial (módulos de 575 Wp, HSP 5,65 h/dia, PR 80%). Valores finais dependem de vistoria e análise da fatura.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="orcamento">
       <div class="wrap">
         <div class="contact">
           <div class="contact-bg" id="contact-bg" aria-hidden="true"></div>
           <div>
             <h2>O que você precisa para sua obra?</h2>
-            <p>Escolha uma opção e a conversa no WhatsApp.</p>
+            <p>Escolha uma opção e vamos conversar no WhatsApp.</p>
           </div>
           <div>
             <div class="opts" id="opts">
@@ -334,7 +448,7 @@
               <input class="field" type="text" id="wa-city" placeholder="Bairro ou cidade (opcional)" aria-label="Bairro ou cidade">
             </div>
             <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>
-            <p class="hint">Resposta direto com a equipe da Andrades.</p>
+            <p class="hint">Ao abrir o WhatsApp, os dados preenchidos seguem no link. Revise a mensagem antes de enviar.</p>
           </div>
         </div>
       </div>
@@ -356,24 +470,39 @@
             <span><b>Andrades</b><i>instalações</i></span>
           </a>
           <p class="foot-legal">
-            <b>Andrades Instalações Elétricas LTDA · CNPJ 29.493.573/0001-86</b>
+            <b>Andrades Instalações Elétricas LTDA</b>
+            <span>CNPJ 29.493.573/0001-86</span>
+          </p>
+          <address class="foot-address">
             Rua André Luiz de Lima, 01, Olho D'Água<br>
             São Gonçalo do Amarante/RN · CEP 59295-623
-          </p>
+          </address>
         </div>
 
         <nav class="foot-nav" aria-label="Links do rodapé">
           <b>Navegação</b>
-          <a href="#topo">Início</a>
           <a href="#empresa">Empresa</a>
           <a href="#servicos">Serviços</a>
           <a href="#como">Processo</a>
           <a href="#obras">Obras</a>
+          <a href="#solar">Solar</a>
           <a href="#orcamento">Orçamento</a>
         </nav>
 
         <div class="foot-contact">
-          <b>Contato</b>
+          <b>Contatos</b>
+          <a class="foot-item" href="tel:+5584988407500">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm0 3v14h10V4H7Zm4 16.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/>
+            </svg>
+            <span>(84) 98840-7500</span>
+          </a>
+          <a class="foot-item" href="tel:+5584981281409">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M7 1h10a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm0 3v14h10V4H7Zm4 16.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/>
+            </svg>
+            <span>(84) 98128-1409</span>
+          </a>
           <a class="foot-item" href="mailto:andradesinstalacoes7@gmail.com">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 3.2V18h16V7.2l-8 5-8-5Zm8 2.8 7.6-4.75A.5.5 0 0 0 19.3 5H4.7a.5.5 0 0 0-.3.25L12 10Z"/>
@@ -391,15 +520,73 @@
 
       <div class="foot-bottom">
         <span>© 2026 Andrades Instalações Elétricas LTDA. Todos os direitos reservados.</span>
+        <div class="foot-actions">
+          <button type="button" id="install-open" aria-controls="install-offer" hidden>Instalar aplicativo</button>
+          <button type="button" id="privacy-open" aria-haspopup="dialog">Preferências de privacidade</button>
+          <a class="back-top" href="#topo">
+            Voltar ao início
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20V4m-7 7 7-7 7 7"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
 
   <a class="btn fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+      <path id="whatsapp-symbol" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
     </svg>
   </a>
+
+  <aside class="install-offer" id="install-offer" aria-labelledby="install-title" hidden>
+    <button type="button" id="install-close" aria-label="Fechar aviso de instalação">×</button>
+    <strong id="install-title">Andrades na sua tela inicial</strong>
+    <p id="install-help" role="status" hidden></p>
+    <div class="install-actions">
+      <button type="button" id="install-app">Instalar aplicativo</button>
+      <button type="button" id="install-decline">Agora não</button>
+    </div>
+  </aside>
+
+  <dialog class="privacy" id="privacy" aria-labelledby="privacy-title" aria-describedby="privacy-intro">
+    <button type="button" id="privacy-close" aria-label="Fechar sem alterar preferências">×</button>
+    <h2 class="privacy-label" id="privacy-title" tabindex="-1">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--or)" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"/>
+      </svg>
+      Privacidade &amp; LGPD
+    </h2>
+    <p id="privacy-intro"><strong>Sua privacidade em primeiro lugar</strong><br>
+      Utilizamos recursos essenciais para o funcionamento do site e conteúdos de terceiros apenas mediante seu consentimento, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+    <details id="privacy-details">
+      <summary>Preferências, dúvidas e termos de uso</summary>
+      <div class="privacy-copy" role="region" aria-label="Informações de privacidade e termos de uso" tabindex="0">
+        <p>Escolha como seus dados podem ser tratados neste site, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Você pode mudar de ideia a qualquer momento, pelo link “Preferências de privacidade” no rodapé.</p>
+
+        <h3>Essenciais</h3>
+        <p>Necessários para o site funcionar: navegação, formulários que preparam sua mensagem para o WhatsApp, botão flutuante e a fonte tipográfica (Google Fonts). Guardamos neste navegador apenas a sua escolha sobre este aviso.</p>
+
+        <h3>Quem é o responsável pelos dados</h3>
+        <p><strong>Andrades Instalações Elétricas LTDA</strong> - Rua André Luiz de Lima, 01, Olho D'Água<br>
+          São Gonçalo do Amarante/RN · CEP 59295-623. - Contato sobre privacidade: <a href="mailto:andradesinstalacoes7@gmail.com">andradesinstalacoes7@gmail.com</a></p>
+
+        <h3>Quais dados tratamos e para quê</h3>
+        <p>Nos formulários de contato, o nome, telefone, e-mail, assunto e mensagem que você digita são usados somente para montar a mensagem que será enviada pelo WhatsApp. Este site não envia esses dados para um servidor próprio nem os armazena. Ao continuar no WhatsApp, o tratamento passa a seguir a política do WhatsApp e o atendimento da Andrades Instalações, para responder ao seu pedido.</p>
+
+        <h3>Seus direitos</h3>
+        <p>Conforme o art. 18 da LGPD, você pode solicitar a confirmação do tratamento, o acesso, a correção, a anonimização, o bloqueio ou a eliminação de dados, a portabilidade, a informação sobre compartilhamento e a revogação do consentimento. Escreva para: <a href="mailto:andradesinstalacoes7@gmail.com">andradesinstalacoes7@gmail.com</a></p>
+
+        <h3>Termos de uso</h3>
+        <p>As informações deste site têm caráter informativo. As recomendações do Guia de Escolha são valores de referência geral, e a indicação final é feita pela nossa equipe, conforme o seu uso e necessidade. Serviços, condições e disponibilidade são confirmados no atendimento. Logotipos e marcas pertencem aos seus titulares.</p>
+      </div>
+    </details>
+    <div class="privacy-actions">
+      <button type="button" id="privacy-all">Aceitar todos</button>
+      <button type="button" id="privacy-essential">Apenas essenciais</button>
+    </div>
+  </dialog>
 
   <dialog class="lightbox" id="lightbox" aria-label="Visualização da obra">
     <button class="lb-close" id="lb-close" type="button" aria-label="Fechar imagem">&times;</button>
