@@ -18,7 +18,7 @@
   let selectedOption = "";
 
   const OPTION_SCENES = {
-    "Casa ou apartamento":
+    "Residencial":
       '<svg viewBox="0 0 400 320" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M48 164L200 44l152 120" stroke="#FF5722" stroke-width="6"/>' +
       '<path d="M84 136v144h232V136" stroke="#FFFFFF" stroke-width="4.5"/>' +
@@ -29,7 +29,7 @@
       '<rect x="254" y="180" width="38" height="38" rx="6" stroke="#FFFFFF" stroke-width="3.5"/>' +
       '<path d="M127 218v40h41" stroke="#FF5722" stroke-width="3" stroke-dasharray="6 6"/>' +
       '</svg>',
-    "Condomínio ou comércio":
+    "Predial e Comercial":
       '<svg viewBox="0 0 400 320" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
       '<rect x="74" y="54" width="144" height="226" rx="6" stroke="#FFFFFF" stroke-width="4.5"/>' +
       '<rect x="218" y="114" width="112" height="166" rx="6" stroke="#FF5722" stroke-width="4.5"/>' +
@@ -38,7 +38,7 @@
       '<rect x="124" y="238" width="44" height="42" stroke="#FF5722" stroke-width="4"/>' +
       '<path d="M38 280h324" stroke="#FFFFFF" stroke-width="4.5"/>' +
       '</svg>',
-    "Indústria":
+    "Industrial":
       '<svg viewBox="0 0 400 320" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M44 276V138l84-48v48l84-48v48l84-48v186H44Z" stroke="#FFFFFF" stroke-width="4.5"/>' +
       '<rect x="304" y="64" width="44" height="212" rx="4" stroke="#FF5722" stroke-width="4.5"/>' +
@@ -47,7 +47,7 @@
       '<circle cx="118" cy="204" r="10" stroke="#FF5722" stroke-width="4"/>' +
       '<path d="M32 276h336" stroke="#FFFFFF" stroke-width="4.5"/>' +
       '</svg>',
-    "Energia solar":
+    "Energia Solar":
       '<svg viewBox="0 0 400 320" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
       '<circle cx="296" cy="82" r="34" stroke="#FF5722" stroke-width="5"/>' +
       '<path d="M296 24v14M296 126v14M238 82h14M340 82h14M254 40l10 10M328 114l10 10M254 124l10-10M328 50l10-10" stroke="#FF5722" stroke-width="4"/>' +
@@ -55,7 +55,7 @@
       '<path d="M106 132l-46 112M164 132l-46 112M222 132l-46 112M68 188h176" stroke="#FF5722" stroke-width="3.5"/>' +
       '<path d="M132 244v34M96 278h72" stroke="#FFFFFF" stroke-width="4.5"/>' +
       '</svg>',
-    "Automação, som ou rede":
+    "Automação e Tecnologia":
       '<svg viewBox="0 0 400 320" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M84 152a164 164 0 0 1 232 0" stroke="#FF5722" stroke-width="5"/>' +
       '<path d="M122 190a110 110 0 0 1 156 0" stroke="#FFFFFF" stroke-width="4.5"/>' +
@@ -65,7 +65,7 @@
       '<rect x="296" y="216" width="52" height="52" rx="10" stroke="#FFFFFF" stroke-width="4"/>' +
       '<path d="M104 242h52M244 242h52" stroke="#FF5722" stroke-width="3.5" stroke-dasharray="6 6"/>' +
       '</svg>',
-    "Manutenção ou outro":
+    "Manutenção e Outros":
       '<svg viewBox="0 0 400 320" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
       '<rect x="104" y="64" width="192" height="196" rx="14" stroke="#FFFFFF" stroke-width="4.5"/>' +
       '<rect x="132" y="102" width="136" height="56" rx="8" stroke="#FF5722" stroke-width="4"/>' +
@@ -205,75 +205,100 @@
     });
   }
 
-  const solarBill = document.getElementById("solar-bill");
-  const solarBillDisplay = document.getElementById("solar-bill-display");
-  const solarTariff = document.getElementById("solar-tariff");
-  const phaseButtons = document.querySelectorAll(".phase-btn");
-  const resKwp = document.getElementById("res-kwp");
-  const resMods = document.getElementById("res-mods");
-  const resGen = document.getElementById("res-gen");
-  const resSave = document.getElementById("res-save");
-  const resYear = document.getElementById("res-year");
-  const solarWa = document.getElementById("solar-wa");
+  // Referência B1 convencional, sem tributos, em R$/kWh. Base de 18/12/2026.
+  // ANEEL, Componentes Tarifárias (ODbL), Tarifa de Aplicação: (TE + TUSD) e TUSD_FioB, divididos por 1000.
+  // https://dadosabertos.aneel.gov.br/dataset/componentes-tarifarias
+  const distributors = {
+    RN: { city: "Natal", name: "Neoenergia Cosern", rate: 0.77580, wire: 0.266995788776 },
+    PB: { city: "João Pessoa", name: "Energisa Paraíba", rate: 0.70970, wire: 0.236108488553 },
+    PE: { city: "Recife", name: "Neoenergia Pernambuco", rate: 0.79886, wire: 0.260677899668 },
+    CE: { city: "Fortaleza", name: "Enel Ceará", rate: 0.70175, wire: 0.283714420722 }
+  };
 
-  if (solarBill && solarTariff && solarWa) {
-    const HSP_NATAL = 5.65;
-    const PERFORMANCE_RATIO = 0.80;
-    const MODULE_KWP = 0.575;
-    const MODULE_AREA = 2.6;
-    const MONTHLY_FACTOR = HSP_NATAL * PERFORMANCE_RATIO * 30;
-    let minFeeKwh = 50;
-
-    function formatBRL(value) {
-      return "R$ " + Math.round(value).toLocaleString("pt-BR");
-    }
-
-    function updateSolarCalc() {
-      const bill = parseFloat(solarBill.value) || 600;
-      const tariff = Math.min(2, Math.max(0.4, parseFloat(solarTariff.value) || 0.92));
-
-      solarBillDisplay.textContent = formatBRL(bill) + " / mês";
-
-      const totalKwh = bill / tariff;
-      const compensableKwh = Math.max(0, totalKwh - minFeeKwh);
-      const requiredKwp = compensableKwh / MONTHLY_FACTOR;
-      const modules = Math.max(2, Math.round(requiredKwp / MODULE_KWP));
-      const systemKwp = modules * MODULE_KWP;
-      const estGen = Math.round(systemKwp * MONTHLY_FACTOR);
-      const estArea = Math.round(modules * MODULE_AREA);
-      const compensatedKwh = Math.min(estGen, compensableKwh);
-      const monthlySave = Math.max(0, Math.round(compensatedKwh * tariff));
-      const annualSave = monthlySave * 12;
-
-      resKwp.textContent = systemKwp.toFixed(2).replace(".", ",") + " kWp";
-      resMods.textContent = modules + " módulos (~" + estArea + " m²)";
-      resGen.textContent = estGen.toLocaleString("pt-BR") + " kWh/mês";
-      resSave.textContent = formatBRL(monthlySave) + " / mês";
-      resYear.textContent = "~" + formatBRL(annualSave) + " por ano";
-
-      const msg =
-        "Olá! Fiz uma simulação no site da Andrades Instalações para Energia Solar. " +
-        "Conta média: " + formatBRL(bill) + "/mês | Sistema estimado: " +
-        systemKwp.toFixed(2).replace(".", ",") + " kWp (" + modules + " placas de 575 W). " +
-        "Gostaria de um orçamento.";
-      solarWa.href = buildWhatsAppLink(msg);
-    }
-
-    solarBill.addEventListener("input", updateSolarCalc);
-    solarTariff.addEventListener("input", updateSolarCalc);
-    phaseButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        phaseButtons.forEach(function (b) {
-          b.setAttribute("aria-pressed", "false");
-        });
-        btn.setAttribute("aria-pressed", "true");
-        minFeeKwh = parseInt(btn.getAttribute("data-min"), 10) || 50;
-        updateSolarCalc();
-      });
-    });
-
-    updateSolarCalc();
+  // Cenário simplificado: conta convertida pela tarifa de referência, sem
+  // separar cobranças fixas, com compensação pela rede e sem autoconsumo direto.
+  function estimateSolar(bill, minimum, irradiance, { rate, wire }) {
+    const consumption = bill / rate;
+    const perPanel = 0.575 * irradiance * 0.80 * (365 / 12);
+    const panels = Math.round((consumption - minimum) / perPanel);
+    if (panels < 1) return null;
+    const credited = Math.min(consumption, panels * perPanel);
+    // GD II em 2026. Art. 27 da Lei 14.300 e art. 655-I da REN 1.000.
+    const network = credited * wire * 0.60;
+    const after = Math.max(minimum * rate, (consumption - credited) * rate + network);
+    return { panels, savings: bill - after };
   }
+
+  function setupSolar() {
+    const card = document.querySelector(".calc-card");
+    const get = id => document.getElementById("solar-" + id);
+    const state = get("state"), city = get("city");
+    const amount = get("amount"), slider = get("bill");
+    const phases = card.querySelectorAll(".phase-btn");
+    const results = card.querySelector(".calc-results");
+    const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    const fmt = (number, digits = 0) => number.toLocaleString("pt-BR", {
+      minimumFractionDigits: digits, maximumFractionDigits: digits
+    });
+    const output = (id, value) => {
+      document.getElementById("res-" + id).textContent = value;
+      return value;
+    };
+
+    function selectState() {
+      const ref = distributors[state.value];
+      city.replaceChildren(...Object.keys(solarIrradiation[state.value]).map(name => new Option(name, name)));
+      city.value = ref.city;
+    }
+
+    function update() {
+      const region = city.value + "/" + state.value;
+      const sun = solarIrradiation[state.value][city.value];
+      const phase = card.querySelector('.phase-btn[aria-pressed="true"]');
+      const bill = slider.valueAsNumber;
+      amount.value = "R$ " + fmt(bill) + " / mês";
+      get("sun").textContent = fmt(sun, 2) + " kWh/m² por dia na região de " + region +
+        ", com base na média regional da NASA POWER de 2001 a 2025.";
+      const estimate = phase && estimateSolar(bill, Number(phase.dataset.min), sun, distributors[state.value]);
+      const wa = get("wa");
+      const request = "Olá! Gostaria de um orçamento de energia solar para " + region + ".";
+      if (!estimate || estimate.savings < 0.005) {
+        results.hidden = true;
+        get("message").textContent = phase
+          ? "Solicite uma avaliação da sua conta à nossa equipe."
+          : "Selecione o tipo de ligação para ver a estimativa.";
+        wa.href = buildWhatsAppLink(request);
+        return;
+      }
+      results.hidden = false;
+      const { panels, savings } = estimate;
+      get("message").textContent = panels * 575 > 75000
+        ? "Para este porte de sistema, confirme a estimativa com a equipe." : "";
+      const power = output("kwp", fmt(panels * 575 / 1000, 2) + " kWp");
+      const modules = output("mods", panels + (panels === 1 ? " placa" : " placas") + " de 575 Wp");
+      const monthly = output("save", money.format(savings));
+      const annual = output("year", money.format(savings * 12));
+      wa.href = buildWhatsAppLink([
+        request,
+        "Conta média: " + money.format(bill) + "/mês | Ligação: " + phase.textContent,
+        "Simulação: " + power + " | " + modules,
+        "Economia estimada: " + monthly + "/mês | " + annual + "/ano"
+      ].join("\n"));
+    }
+
+    phases.forEach(button => button.addEventListener("click", () => {
+      phases.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      update();
+    }));
+    card.addEventListener("input", event => {
+      if (event.target === state) selectState();
+      update();
+    });
+    selectState();
+    update();
+  }
+
+  setupSolar();
 
   const navLinks = document.querySelectorAll(".nav a, .mobile-dock a");
   const sectionIds = ["empresa", "servicos", "como", "obras", "solar", "orcamento"];

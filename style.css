@@ -337,10 +337,22 @@ section {
   border-bottom: 1px solid var(--line);
 }
 
+@media (max-width: 390px) {
+  #empresa h2 {
+    font-size: min(30px, calc((100vw - 64px) / 11));
+  }
+}
+
 #como {
   background: #f7f8fa;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 660px) {
+  #como .sub span {
+    display: block;
+  }
 }
 
 #orcamento {
@@ -627,29 +639,32 @@ h2 {
   margin-bottom: 0;
 }
 
-.ig-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 20px;
-  border-radius: 12px;
-  border: 1.5px solid #d8dbe2;
-  background: var(--wh);
-  color: var(--ch);
-  text-decoration: none;
-  font-weight: 800;
-  font-size: 15px;
-  transition: border-color var(--d-quick) var(--ease-out), transform var(--d-quick) var(--ease-out), box-shadow var(--d-quick) var(--ease-out);
+.ig-invite {
+  width: 200px;
+  max-width: 100%;
+  text-align: center;
 }
 
-.ig-btn svg {
-  width: 18px;
-  height: 18px;
-  fill: var(--or);
+.ig-invite p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ig-btn {
+  display: block;
+  max-width: 100%;
+  border-radius: 10px;
+  transition: transform var(--d-quick) var(--ease-out), box-shadow var(--d-quick) var(--ease-out);
+}
+
+.ig-btn img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 .ig-btn:hover {
-  border-color: var(--or);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(17, 19, 23, .08);
 }
@@ -830,6 +845,9 @@ h2 {
 }
 
 .solar-sources li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: var(--wh);
   border: 1px solid var(--line);
   border-left: 4px solid var(--or);
@@ -887,20 +905,46 @@ h2 {
 }
 
 .calc-label-row label {
+  flex: 1 1 210px;
   font-size: 19px;
   font-weight: 900;
   margin-bottom: 0;
 }
 
-.calc-label-row strong {
+.calc-location {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.calc-location select {
+  display: block;
+  margin-top: 5px;
+  color: var(--ch);
+}
+
+.calc-amount {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   white-space: nowrap;
-  font-size: 28px;
+  font-size: clamp(18px, 5vw, 22px);
   font-weight: 900;
   color: var(--or);
 }
 
+#solar-message { font-weight: 800; color: #97330d; }
+#solar-message:empty, .calc-results[hidden] { display: none; }
+.calc-card .calc-input {
+  box-sizing: border-box;
+  min-width: 0;
+  font-size: 16px;
+}
+
 .calc-range {
   width: 100%;
+  margin-inline: 0;
   accent-color: var(--or);
   height: 8px;
   cursor: pointer;
@@ -915,20 +959,14 @@ h2 {
   margin-top: 4px;
 }
 
-.calc-row {
-  display: grid;
-  grid-template-columns: 1.35fr .65fr;
-  gap: 14px;
-  align-items: end;
-}
-
 .phase-opts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
 .phase-btn {
+  flex: 1 1 auto;
   font: inherit;
   font-size: 14px;
   font-weight: 800;
@@ -1012,15 +1050,8 @@ h2 {
   color: var(--or);
 }
 
-.calc-stat.accent small {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  color: #c9ccd3;
-  margin-top: 2px;
-}
-
 .calc-cta {
+  text-align: center;
   width: 100%;
   justify-content: center;
   border-radius: 12px;
@@ -1098,6 +1129,17 @@ h2 {
 .contact p {
   color: #c9ccd3;
   margin: 0;
+}
+
+.contact-intro {
+  container-type: inline-size;
+  text-wrap: balance;
+}
+
+@container (min-width: 21em) {
+  .contact-intro span {
+    display: block;
+  }
 }
 
 .opts {
@@ -1413,6 +1455,22 @@ h2 {
 }
 
 @media (max-width: 800px) {
+  #obras > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .obras-head {
+    display: contents;
+  }
+
+  .ig-invite {
+    order: 1;
+    justify-self: center;
+    width: 170px;
+  }
+
   html {
     scroll-padding-top: calc(86px + env(safe-area-inset-top, 0px));
     scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
@@ -1562,6 +1620,48 @@ h2 {
     padding-top: calc(100px + env(safe-area-inset-top, 0px));
   }
 
+  .hero h1 {
+    line-height: 1.22;
+    letter-spacing: -.5px;
+    text-wrap: balance;
+  }
+
+  .hero h1 span {
+    margin-top: 6px;
+  }
+
+  .contact-bg svg {
+    inset: 0;
+    margin: auto;
+    height: auto;
+    opacity: .12;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .bar .logo {
+    gap: 14px;
+    align-items: center;
+  }
+
+  .bar .logo svg {
+    width: 46px;
+    height: 46px;
+  }
+
+  .bar .logo b {
+    font-size: 22px;
+    line-height: 1.05;
+    letter-spacing: .25px;
+  }
+
+  .bar .logo i {
+    font-size: 13px;
+    line-height: 1.1;
+    letter-spacing: .9px;
+    margin-top: 0;
+  }
+
   .logo svg {
     width: 34px;
     height: 34px;
@@ -1585,7 +1685,6 @@ h2 {
   .opts,
   .lead-fields,
   .gallery,
-  .calc-row,
   .calc-results {
     grid-template-columns: 1fr;
   }
